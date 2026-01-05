@@ -1,15 +1,18 @@
-# prisma-nixos-setup
+# Prisma Engines Setup for NixOS
 
-To install dependencies:
+Builds and caches Prisma engine binaries from source for NixOS compatibility.
 
-```bash
-bun install
-```
+## What It Does
 
-To run:
+Prisma's pre-built binaries don't work on NixOS. This script:
 
-```bash
-bun run index.ts
-```
+- Builds Prisma engines from source using Cargo
+- Caches them at `~/.local/share/prisma-engines/{version}`
+- Copies engines to your `node_modules` directories
+- Validates cached engines before reuse
 
-This project was created using `bun init` in bun v1.3.4. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Requirements
+
+- Bun runtime
+- Git
+- Cargo (Rust toolchain)
